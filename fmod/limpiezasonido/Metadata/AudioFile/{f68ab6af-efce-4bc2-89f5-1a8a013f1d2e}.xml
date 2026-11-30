@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="AudioFile" id="{f68ab6af-efce-4bc2-89f5-1a8a013f1d2e}">
+		<property name="assetPath">
+			<value>LagoYViento.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>99.215999999999994</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{1b2c3b6b-ce08-46d1-8bec-d8ad3b4e0581}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.04.00">
-	<object class="Mixer" id="{2afe899f-b698-4875-bf45-c93d1857a220}" />
+	<object class="Mixer" id="{2afe899f-b698-4875-bf45-c93d1857a220}">
+		<relationship name="vca">
+			<destination>{6523e8b3-66ae-4d8b-8dd7-f1dc1cbdcc00}</destination>
+			<destination>{ced924cd-7068-4d0c-9b2b-a41f4db99f41}</destination>
+			<destination>{d5a62d2d-45d7-498a-94ce-0c8a7407daaa}</destination>
+		</relationship>
+	</object>
 </objects>

@@ -1,18 +1,11 @@
-/**************************
- * Proyecto: LimpiezaMarina
- * Universidad de la Ciudad de Buenos Aires
- * Periodo: 2do cuatrimestre 2026
- * Materia: Programación 2
- * Integrantes: Ariana Ruiz, Ruth Wulf
- * Función: Detección y recolección de contaminantes mediante el cono extractor.
- * Explicación: Detecta contaminantes dentro de su área de influencia,
- *              registra su recolección y los elimina del escenario.
- *********************************************************************************************/
-
 using UnityEngine;
+using FMODUnity;
 
 public class CleanerCone : MonoBehaviour
 {
+    [Header("FMOD Audio")]
+    [SerializeField] private string eventoAgarre = "event:/sonidoAgarre";
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player") ||
@@ -30,6 +23,11 @@ public class CleanerCone : MonoBehaviour
         {
             Debug.Log(
                 $"[CleanerCone] Contaminante recolectado: {other.gameObject.name}");
+
+            if (!string.IsNullOrEmpty(eventoAgarre))
+            {
+                RuntimeManager.PlayOneShot(eventoAgarre);
+            }
 
             contaminant.Collect();
         }

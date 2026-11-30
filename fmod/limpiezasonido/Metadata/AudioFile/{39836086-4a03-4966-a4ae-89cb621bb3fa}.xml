@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="AudioFile" id="{39836086-4a03-4966-a4ae-89cb621bb3fa}">
+		<property name="assetPath">
+			<value>Pajarosenellago.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>24</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>52.344000000000001</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{1b2c3b6b-ce08-46d1-8bec-d8ad3b4e0581}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -1,23 +1,15 @@
-/**************************
- * Proyecto: LimpiezaMarina
- * Universidad de la Ciudad de Buenos Aires
- * Periodo: 2do cuatrimestre 2026
- * Materia: Programación 2
- * Integrantes: Ariana Ruiz, Ruth Wulf
- * Función: Control del ataque cuerpo a cuerpo (Melee) e interfaz de depuración visual.
- * Explicación: Hereda de EnemyAttack y aplica daño directo sobre objetivos que
- *              implementen la interfaz IDamageable. Incluye mensajes temporales
- *              de depuración para verificar impactos.
- *********************************************************************************************/
-
 using System.Collections;
 using UnityEngine;
+using FMODUnity;
 
 public class EnemyMeleeAttack : EnemyAttack
 {
-    [Header("Sonidos")]
-    [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip impactSound;
+    [Header("FMOD Audio")]
+    [Tooltip("Evento de FMOD para el golpe en el frame de impacto")]
+    [SerializeField] private string eventoGolpe = "event:/Golpe";
+
+    [Tooltip("Evento de FMOD para el rugido al iniciar el ataque (déjalo vacío si no lo usas acá)")]
+    [SerializeField] private string eventoRugido = "event:/monstruo (mp3cut.net)";
 
     [Header("Depuración")]
     [SerializeField] private float bannerDuration = 1.5f;
@@ -43,6 +35,15 @@ public class EnemyMeleeAttack : EnemyAttack
             $"Frame: {Time.frameCount}");
 
         RegisterAttack();
+
+        if (!string.IsNullOrEmpty(eventoRugido))
+        {
+            // Prueba rápida (sin posición 3D) para verificar si el evento suena en Unity:
+            RuntimeManager.PlayOneShot(eventoRugido);
+
+            // Versión 3D con posición del monstruo (descomentar cuando confirmes que suena):
+            // RuntimeManager.PlayOneShot(eventoRugido, transform.position);
+        }
 
         currentTarget = target;
 
@@ -80,10 +81,9 @@ public class EnemyMeleeAttack : EnemyAttack
                 "[MELEE IMPACT] currentTarget es NULL");
         }
 
-        if (audioSource != null &&
-            impactSound != null)
+        if (!string.IsNullOrEmpty(eventoGolpe))
         {
-            audioSource.PlayOneShot(impactSound);
+            RuntimeManager.PlayOneShot(eventoGolpe, transform.position);
         }
 
         if (currentTarget != null &&
@@ -98,19 +98,11 @@ public class EnemyMeleeAttack : EnemyAttack
             currentTarget.SendMessage(
                 "OnEnemyImpact",
                 SendMessageOptions.DontRequireReceiver);
-
-          //  StartCoroutine(
-          //      DisplayBanner(
-          //          $"¡ATAQUE MELEE IMPACTÓ A {currentTarget.name.ToUpper()}!"));
         }
         else
         {
             Debug.LogWarning(
                 "[MELEE IMPACT] No se encontró un objetivo válido para dañar.");
-
-         //   StartCoroutine(
-         //       DisplayBanner(
-         //           "¡ATAQUE MELEE EJECUTADO (SIN BLANCO)!"));
         }
     }
 

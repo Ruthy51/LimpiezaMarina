@@ -1,23 +1,15 @@
-/**************************
- * Proyecto: LimpiezaMarina
- * Universidad de la Ciudad de Buenos Aires
- * Periodo: 2do cuatrimestre 2026
- * Materia: Programación 2
- * Integrantes: Ariana Ruiz, Ruth Wulf
- * Función: Control de ráfaga temporizada de partículas de petróleo para ataque a distancia.
- * Explicación: Hereda de EnemyAttack, dispara la animación de ataque ranged
- *              y utiliza un Animation Event para sincronizar la emisión real
- *              del petróleo con la animación.
- *********************************************************************************************/
-
 using System.Collections;
 using UnityEngine;
+using FMODUnity;
 
 public class EnemyRangedAttack : EnemyAttack
 {
     [Header("Componentes de Ataque")]
     [SerializeField] private ParticleSystem petroleoParticleSystem;
     [SerializeField] private float streamDuration = 1.5f;
+
+    [Header("FMOD Audio")]
+    [SerializeField] private string eventoAtaqueDistancia = "event:/atque a distancia";
 
     private Coroutine streamCoroutine;
 
@@ -76,6 +68,11 @@ public class EnemyRangedAttack : EnemyAttack
     {
         Debug.Log(
             "[EnemyRangedAttack] Emitiendo ráfaga de petróleo...");
+
+        if (!string.IsNullOrEmpty(eventoAtaqueDistancia))
+        {
+            RuntimeManager.PlayOneShot(eventoAtaqueDistancia);
+        }
 
         petroleoParticleSystem.Play();
 

@@ -1,38 +1,31 @@
-/**********
- * Proyecto: LimpiezaMarina
- * Universidad de la Ciudad de Buenos Aires
- * Periodo: 2do cuatrimestre 2026
- * Materia: Programación 2
- * Integrantes: Ariana Ruiz, Ruth Wulf
- * Función: Gestor general del juego.
- * Explicación: Controla la música ambiental, la carga de escenas,
- * las acciones principales del menú y la selección del objetivo
- * de limpieza antes de comenzar la partida.
- *******************************/
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using FMODUnity;
 
 public class GameManager : MonoBehaviour
 {
     [Header("Audio")]
-    [SerializeField] private AudioSource musicaAmbiental;
+    [SerializeField] private StudioEventEmitter musicaAmbientalEmitter;
 
     [Header("Objetivo de Limpieza")]
     [SerializeField] private TMP_Dropdown objetivos;
 
     private void Start()
     {
-        if (musicaAmbiental != null &&
-            !musicaAmbiental.isPlaying)
+        if (musicaAmbientalEmitter != null && !musicaAmbientalEmitter.IsPlaying())
         {
-            musicaAmbiental.Play();
+            musicaAmbientalEmitter.Play();
         }
     }
 
     public void Jugar()
     {
+        if (musicaAmbientalEmitter != null && musicaAmbientalEmitter.IsPlaying())
+        {
+            musicaAmbientalEmitter.Stop();
+        }
+
         if (objetivos != null)
         {
             switch (objetivos.value)

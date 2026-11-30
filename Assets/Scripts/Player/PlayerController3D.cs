@@ -13,6 +13,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using FMODUnity;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController3D : MonoBehaviour
@@ -33,6 +34,9 @@ public class PlayerController3D : MonoBehaviour
     [SerializeField] private Transform firePoint;
     [SerializeField] private GameObject scannerConeObject;
     [SerializeField] private ObjectPool bubblePool;
+
+    [Header("FMOD Audio")]
+    [SerializeField] private string eventoBurbujas = "event:/burbuja sonido ataque";
 
     [Header("Visor")]
     [SerializeField] private Transform visor;
@@ -71,8 +75,7 @@ public class PlayerController3D : MonoBehaviour
             float terrainHeight =
                 terrain.SampleHeight(transform.position)
                 + terrain.transform.position.y;
-
-           }
+        }
     }
 
     private void Update()
@@ -114,7 +117,6 @@ public class PlayerController3D : MonoBehaviour
                 terrain.SampleHeight(nextPosition)
                 + terrain.transform.position.y;
 
-       
             // Permite deslizar por la costa
 
             Vector3 deltaX =
@@ -221,18 +223,20 @@ public class PlayerController3D : MonoBehaviour
 
     private void HandleAttacks()
     {
-      if (Input.GetMouseButtonDown(0) &&
+        if (Input.GetMouseButtonDown(0) &&
             !EventSystem.current.IsPointerOverGameObject())
         {
             ExecuteRangedAttack();
-        }   
+        }
+
         if ((Input.GetMouseButtonDown(1) ||
             Input.GetKeyDown(KeyCode.Space))
             && !isScanning
             && !EventSystem.current.IsPointerOverGameObject())
         {
-    StartCoroutine(ActivateCollectorCone());
-}   }
+            StartCoroutine(ActivateCollectorCone());
+        }
+    }
 
     private void ExecuteRangedAttack()
     {
@@ -251,6 +255,11 @@ public class PlayerController3D : MonoBehaviour
                 firePoint.rotation;
 
             bubble.SetActive(true);
+
+            if (!string.IsNullOrEmpty(eventoBurbujas))
+            {
+                RuntimeManager.PlayOneShot(eventoBurbujas);
+            }
         }
     }
 

@@ -1,17 +1,6 @@
-/**************************
- * Proyecto: LimpiezaMarina
- * Universidad de la Ciudad de Buenos Aires
- * Periodo: 2do cuatrimestre 2026
- * Materia: Programación 2
- * Integrantes: Ariana Ruiz, Ruth Wulf
- * Función: Control de salud y recepción de daño para el AquaDrone del jugador.
- * Explicación: Implementa la interfaz IDamageable para procesar la reducción
- *              de energía del dron al entrar en contacto con ataques enemigos
- *              o fuentes de contaminación.
- *********************************************************************************************/
-
 using System.Collections;
 using UnityEngine;
+using FMODUnity;
 
 public class AquaDrone : MonoBehaviour, IDamageable
 {
@@ -21,6 +10,9 @@ public class AquaDrone : MonoBehaviour, IDamageable
     [Header("Reacción al Impacto")]
     [SerializeField] private float squashAmount = 0.70f;
     [SerializeField] private float reactionDuration = 0.10f;
+
+    [Header("FMOD Audio")]
+    [SerializeField] private string eventoBateriaBaja = "event:/bateria baja";
 
     private float currentHealth;
 
@@ -44,6 +36,11 @@ public class AquaDrone : MonoBehaviour, IDamageable
             return;
 
         currentHealth -= amount;
+
+        if (!string.IsNullOrEmpty(eventoBateriaBaja))
+        {
+            RuntimeManager.PlayOneShot(eventoBateriaBaja);
+        }
 
         if (currentHealth <= 0f)
         {

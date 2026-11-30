@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="ParameterPreset" id="{4ed32c4b-b4a7-4d23-8607-fe769517ffb9}">
+		<property name="name">
+			<value>Limpieza</value>
+		</property>
+		<relationship name="folder">
+			<destination>{97c256e2-9486-4b88-8847-6369301ed592}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{831ba90f-1474-4b79-af25-46ddb35f3e04}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{831ba90f-1474-4b79-af25-46ddb35f3e04}">
+		<property name="maximum">
+			<value>100</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
