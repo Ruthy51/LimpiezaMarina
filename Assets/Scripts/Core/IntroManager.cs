@@ -19,9 +19,12 @@ using FMOD.Studio;
 public class IntroManager : MonoBehaviour
 {
     [Header("Referencias del Momento 1 (Intro)")]
-    [Tooltip("El cartel de la historia o subtítulos")]
+
+    [Header("Pantalla de Inicio Web")]
+    [SerializeField] private GameObject panelInicioWeb;
+
     [SerializeField] private GameObject cartelHistoria;
-    
+
     [Tooltip("Ruta del evento de FMOD para la voz de la historia")]
     [SerializeField] private string eventoIntroduccion = "event:/Lumi intro";
 
@@ -44,6 +47,7 @@ public class IntroManager : MonoBehaviour
 
     [Header("Configuración de Lumi")]
     [SerializeField] private Animator animatorLumi;
+
     [Tooltip("El Transform de Lumi para moverla a la posición del trigger al reingresar")]
     [SerializeField] private Transform transformLumi;
 
@@ -65,11 +69,15 @@ public class IntroManager : MonoBehaviour
     {
         if (GameSettings.IntroYaVista)
         {
+            if (panelInicioWeb != null)
+                panelInicioWeb.SetActive(false);
+
             IrAlMomento2Directamente();
         }
         else
         {
-            StartCoroutine(SecuenciaMomento1());
+            if (panelInicioWeb != null)
+                panelInicioWeb.SetActive(true);
         }
     }
 
@@ -79,6 +87,7 @@ public class IntroManager : MonoBehaviour
             return;
 
         instanciaMusicaLago = RuntimeManager.CreateInstance(eventoMusicaLago);
+
         if (instanciaMusicaLago.isValid())
         {
             instanciaMusicaLago.start();
@@ -96,20 +105,25 @@ public class IntroManager : MonoBehaviour
 
     private IEnumerator SecuenciaMomento1()
     {
+   
         if (animatorLumi != null)
+        {
+            animatorLumi.SetTrigger("Caminar");
             animatorLumi.SetBool("Caminando", true);
-
+        }
         if (!string.IsNullOrEmpty(eventoIntroduccion))
         {
             EventInstance instanciaIntro = RuntimeManager.CreateInstance(eventoIntroduccion);
             instanciaIntro.start();
 
             PLAYBACK_STATE estado;
+
             do
             {
                 yield return null;
                 instanciaIntro.getPlaybackState(out estado);
-            } while (estado != PLAYBACK_STATE.STOPPED);
+            }
+            while (estado != PLAYBACK_STATE.STOPPED);
 
             instanciaIntro.release();
         }
@@ -161,5 +175,14 @@ public class IntroManager : MonoBehaviour
             instanciaMusicaLago.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
             instanciaMusicaLago.release();
         }
+    }
+
+    public void ComenzarExperiencia()
+    {
+    
+        if (panelInicioWeb != null)
+            panelInicioWeb.SetActive(false);
+
+        StartCoroutine(SecuenciaMomento1());
     }
 }

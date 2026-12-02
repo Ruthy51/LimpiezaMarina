@@ -120,7 +120,7 @@ MonoBehaviour:
   Path: fmod/limpiezasonido/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639312589571418312
+  lastModified: 639316544804499371
   FileSizes:
   - Name: Desktop
     Value: 1706
@@ -191,7 +191,7 @@ MonoBehaviour:
   Path: fmod/limpiezasonido/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639312589571322416
+  lastModified: 639316544804499371
   FileSizes:
   - Name: Desktop
     Value: 7631232
@@ -262,7 +262,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -6359961150946377325}
   cacheVersion: 132096
-  cacheTime: 639312589571418312
+  cacheTime: 639316544804499371
   SerializableEventsDict:
   - key: event:/Monstruo (mp3cut.net)
     index: 0
